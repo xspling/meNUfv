@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>meNU - Log in</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		body { font-family: 'Inter', sans-serif; background-color: #fff8db; }
+		.btn-nu { background-color: #0033A0; color: white; }
+		.btn-nu:hover { background-color: #002080; }
+	</style>
+</head>
+<body class="min-h-screen flex flex-col">
+	<header class="bg-white shadow-sm">
+		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+			<a href="home.html" class="flex items-center gap-2">
+				<img src="Menu_Logo.png" alt="meNU logo" class="h-10 object-contain" />
+				<span class="text-sm text-gray-500">NU Fairview</span>
+			</a>
+			<a href="signup.html" class="text-sm text-blue-800 font-medium hover:underline">Create account</a>
+		</div>
+	</header>
+
+	<main class="flex-1 flex items-center justify-center px-4 py-8">
+		<div class="w-full max-w-xl">
+			<section class="bg-white rounded-2xl shadow-md p-6">
+				<h1 class="text-2xl font-bold text-gray-900">Log in to meNU</h1>
+				<p class="text-sm text-gray-600 mt-1">For kiosk login, scan the RFID card to continue.</p>
+
+				<form class="mt-6 space-y-4" onsubmit="event.preventDefault(); routeLogin();">
+					<div>
+						<label class="text-sm font-medium text-gray-700">RFID Scan</label>
+						<input id="rfidInput" type="text" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800" placeholder="Scan card" />
+					</div>
+					<div>
+						<label class="text-sm font-medium text-gray-700">Log in as</label>
+						<select id="roleSelect" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800" onchange="toggleRfidHint()">
+							<option value="home">Users (Students, Faculty, University Staff)</option>
+							<option value="admin">Admin</option>
+							<option value="businessowner">Business Owner</option>
+							<option value="canteenstaff">Canteen Staff</option>
+						</select>
+						<p id="rfidHint" class="text-xs text-gray-500 mt-1">RFID is required for customer login and wallet access.</p>
+					</div>
+					<p id="loginError" class="text-sm text-red-600 hidden"></p>
+					<button type="submit" class="w-full btn-nu py-3 rounded-lg text-sm font-semibold">Log in</button>
+				</form>
+
+				<div class="mt-4 border border-gray-200 rounded-xl p-4">
+					<h2 class="font-semibold text-gray-900">Guest Mode</h2>
+					<p class="text-sm text-gray-600 mt-1">For kiosk users who want to browse and order as guest.</p>
+					<a href="home.html" class="mt-3 w-full border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-semibold block text-center">Continue in Guest Mode</a>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<script>
+		function toggleRfidHint() {
+			const role = document.getElementById('roleSelect').value;
+			const hint = document.getElementById('rfidHint');
+			hint.textContent = role === 'home'
+				? 'RFID scan is required for users logging in to kiosk.'
+				: 'RFID is optional for this role login in this prototype.';
+		}
+
+		function routeLogin() {
+			const role = document.getElementById('roleSelect').value;
+			const rfid = document.getElementById('rfidInput').value.trim();
+			const errorBox = document.getElementById('loginError');
+
+			errorBox.classList.add('hidden');
+			errorBox.textContent = '';
+
+			if (role === 'home' && !rfid) {
+				errorBox.textContent = 'RFID scan is required for user login.';
+				errorBox.classList.remove('hidden');
+				return;
+			}
+
+			if (role === 'admin') {
+				window.location.href = 'admin.html';
+				return;
+			}
+			if (role === 'businessowner') {
+				window.location.href = 'businessowner.html';
+				return;
+			}
+			if (role === 'canteenstaff') {
+				window.location.href = 'canteenstaff.html';
+				return;
+			}
+			window.location.href = 'topup.html';
+		}
+	</script>
+</body>
+</html>
